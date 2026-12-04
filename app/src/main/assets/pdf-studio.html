@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
 <meta name="theme-color" content="#0b132b" />
-<title>Vellum PDF Studio</title>
+<title>Vayu PDF Studio</title>
 <style>
   :root {
     --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -196,31 +196,31 @@
     position: sticky;
     top: 0;
     z-index: 30;
-    padding: 12px 16px 8px;
+    padding: 8px 12px 4px;
   }
 
   .topbar-inner {
     max-width: 1120px;
     margin: 0 auto;
-    padding: 10px 14px;
+    padding: 8px 10px 8px 12px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 8px;
     border-radius: var(--radius-pill);
   }
 
   .brand {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 9px;
     min-width: 0;
   }
 
   .brand-mark {
-    width: 36px;
-    height: 36px;
-    border-radius: 11px;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
     background: linear-gradient(145deg, #0f1b38, #1c2e58);
     border: 1px solid rgba(212, 175, 55, 0.45);
     display: grid;
@@ -242,8 +242,6 @@
     letter-spacing: -0.02em;
     line-height: 1.15;
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
 
   .brand-sub {
@@ -251,12 +249,21 @@
     color: var(--ink-muted);
     letter-spacing: 0.02em;
     font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .topbar-actions {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 440px) {
+    .brand-sub { display: none; }
+    .topbar-actions .icon-btn { min-width: 40px; min-height: 40px; padding: 6px; }
   }
 
   /* Main Container & Views */
@@ -828,16 +835,27 @@
   }
 
   .ws-header {
-    padding: 10px 12px;
+    padding: 8px 10px;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    gap: 6px;
     border-bottom: 1px solid var(--divider);
     background: var(--glass-bg);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
   }
+
+  .ws-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    max-width: 100%;
+  }
+  .ws-header-actions::-webkit-scrollbar { display: none; }
 
   .ws-title-wrap {
     min-width: 0;
@@ -855,6 +873,9 @@
   .ws-meta {
     font-size: 11px;
     color: var(--ink-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .ws-body {
@@ -1036,7 +1057,7 @@
   .modal-sheet {
     width: 100%;
     max-width: 640px;
-    max-height: 88vh;
+    max-height: 86dvh;
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -1297,12 +1318,12 @@
           </svg>
         </div>
         <div class="brand-text">
-          <div class="brand-title">Vellum PDF Studio</div>
+          <div class="brand-title">Vayu PDF</div>
           <div class="brand-sub" data-i18n="brandSub">Local Precision Workspace</div>
         </div>
       </div>
       <div class="topbar-actions">
-        <span class="status-pill" id="engineStatusPill" title="PDF Engine Status">
+        <span class="status-pill" id="engineStatusPill" title="PDF Engine Status" style="white-space:nowrap;">
           <span class="status-dot" id="engineStatusDot"></span>
           <span id="engineStatusText">Ready</span>
         </span>
@@ -1512,9 +1533,9 @@
       </div>
 
       <div class="glass-panel" style="padding:18px;">
-        <div style="font-size:15px;font-weight:700;margin-bottom:6px;">About Vellum PDF Studio</div>
+        <div style="font-size:15px;font-weight:700;margin-bottom:6px;">About Vayu PDF Studio</div>
         <div style="font-size:13px;color:var(--ink-secondary);line-height:1.6;">
-          <div>Version: <strong>2.4.0 Studio (Single-File Architecture)</strong></div>
+          <div>Version: <strong>2.5.0 Studio (Single-File Architecture)</strong></div>
           <div>Rendering Engine: PDF.js v3.11.174 &bull; Document Core: pdf-lib v1.17.1</div>
           <div>Security &amp; Export: jsPDF v2.5.2 &bull; HTML Capture: html2canvas v1.4.1 &bull; OCR: Tesseract.js v5.1.1</div>
           <div id="libraryHealthSummary" style="margin-top:8px;font-size:12px;color:var(--ink-muted);">Checking library readiness...</div>
@@ -1549,35 +1570,42 @@
 <!-- DOCUMENT WORKSPACE OVERLAY -->
 <section class="workspace-overlay" id="workspaceOverlay" aria-label="Document Workspace">
   <header class="ws-header">
-    <button class="icon-btn" id="wsCloseBtn" aria-label="Close workspace">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-    </button>
-    <button class="icon-btn" id="wsThumbsToggleBtn" aria-label="Toggle page thumbnails" title="Thumbnails">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
-    </button>
-    <div class="ws-title-wrap">
-      <div class="ws-title" id="wsDocTitle">Document.pdf</div>
-      <div class="ws-meta" id="wsDocMeta">Page 1 of 1</div>
+    <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 200px;">
+      <button class="icon-btn" id="wsCloseBtn" aria-label="Close workspace" style="min-width:40px;min-height:40px;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <button class="icon-btn" id="wsThumbsToggleBtn" aria-label="Toggle page thumbnails" title="Thumbnails" style="min-width:40px;min-height:40px;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+      </button>
+      <div class="ws-title-wrap">
+        <div class="ws-title" id="wsDocTitle">Document.pdf</div>
+        <div class="ws-meta" id="wsDocMeta">Page 1 of 1</div>
+      </div>
     </div>
-    <button class="icon-btn" id="wsUndoBtn" aria-label="Undo" title="Undo" disabled>
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
-    </button>
-    <button class="icon-btn" id="wsRedoBtn" aria-label="Redo" title="Redo" disabled>
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"/></svg>
-    </button>
-    <button class="icon-btn" id="wsInfoBtn" aria-label="Document info" title="Document Info & Metadata">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-    </button>
-    <button class="icon-btn" id="wsPrintBtn" aria-label="Print PDF" title="Print">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-    </button>
-    <button class="icon-btn" id="wsShareBtn" aria-label="Share PDF" title="Share">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-    </button>
-    <button class="btn-gold" id="wsDownloadBtn" style="min-height:40px;padding:7px 14px;font-size:13px;">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-      <span>Save</span>
-    </button>
+    <div class="ws-header-actions">
+      <button class="icon-btn" id="wsUndoBtn" aria-label="Undo" title="Undo" disabled style="min-width:40px;min-height:40px;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+      </button>
+      <button class="icon-btn" id="wsRedoBtn" aria-label="Redo" title="Redo" disabled style="min-width:40px;min-height:40px;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"/></svg>
+      </button>
+      <button class="icon-btn" id="wsInfoBtn" aria-label="Document info" title="Document Info & Metadata" style="min-width:40px;min-height:40px;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </button>
+      <button class="icon-btn" id="wsPrintBtn" aria-label="Print PDF" title="Print" style="min-width:40px;min-height:40px;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      </button>
+      <button class="icon-btn" id="wsShareBtn" aria-label="Share PDF" title="Share" style="min-width:40px;min-height:40px;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+      </button>
+      <button class="btn-glass" id="wsSaveAsBtn" aria-label="Save to Files folder" title="Choose Folder" style="min-height:38px;padding:6px 11px;font-size:12px;">
+        <span>Files</span>
+      </button>
+      <button class="btn-gold" id="wsDownloadBtn" style="min-height:38px;padding:6px 13px;font-size:12px;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>Save</span>
+      </button>
+    </div>
   </header>
 
   <div class="ws-body">
@@ -1830,7 +1858,7 @@
 
   function loadSettings() {
     try {
-      const raw = localStorage.getItem('vellum_pdf_settings_v1');
+      const raw = localStorage.getItem('vayu_pdf_settings_v1');
       if (!raw) return { ...DEFAULT_SETTINGS };
       return { ...DEFAULT_SETTINGS, ...JSON.parse(raw) };
     } catch {
@@ -1840,7 +1868,7 @@
 
   function saveSettings() {
     try {
-      localStorage.setItem('vellum_pdf_settings_v1', JSON.stringify(state.settings));
+      localStorage.setItem('vayu_pdf_settings_v1', JSON.stringify(state.settings));
     } catch { /* ignore storage quota */ }
   }
 
@@ -1864,7 +1892,7 @@
     const coreReady = state.libs.pdfjs && state.libs.pdflib;
     if (dot && text) {
       dot.className = 'status-dot' + (coreReady ? '' : ' err');
-      text.textContent = coreReady ? 'Engine Ready' : 'Offline Mode';
+      text.textContent = coreReady ? 'Ready' : 'Offline';
     }
     if (summary) {
       const statusList = [
@@ -2023,7 +2051,7 @@
   /* =========================================================
      3. INDEXEDDB VAULT PERSISTENCE
      ========================================================= */
-  const DB_NAME = 'VellumPDFStudioDB';
+  const DB_NAME = 'VayuPDFStudioDB';
   const DB_STORE = 'documents';
   let dbPromise = null;
 
@@ -2116,11 +2144,20 @@
         const b64 = uint8ToBase64(uint8);
         const result = window.AndroidBridge.saveFile(b64, filename, mime);
         if (result && result.startsWith('OK:')) {
-          toast(`Saved ${filename} to Downloads`, 'success');
+          const savedPath = result.slice(3);
+          toast(`Saved to ${savedPath}`, 'success', 4200);
           return true;
         }
-      } catch (err) {
-        toast('Native save failed, falling back to browser download.', 'info');
+        if (result && result.startsWith('PICKER:')) {
+          toast('Choose where to save in Files...', 'info');
+          return true;
+        }
+        if (result && result.startsWith('ERR:') && typeof window.AndroidBridge.saveFileAs === 'function') {
+          window.AndroidBridge.saveFileAs(b64, filename);
+          return true;
+        }
+      } catch {
+        toast('Native save failed; opening Save As picker.', 'info');
       }
     }
     const blob = new Blob([uint8], { type: mime });
@@ -2136,6 +2173,18 @@
     }, 1500);
     toast(`Downloaded ${filename}`, 'success');
     return true;
+  }
+
+  function saveFileAsBytes(bytes, filename, mime = 'application/pdf') {
+    const uint8 = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+    if (window.AndroidBridge && typeof window.AndroidBridge.saveFileAs === 'function') {
+      try {
+        const b64 = uint8ToBase64(uint8);
+        window.AndroidBridge.saveFileAs(b64, filename);
+        return true;
+      } catch { /* fallback below */ }
+    }
+    return downloadBytes(uint8, filename, mime);
   }
 
   async function shareBytes(bytes, filename, mime = 'application/pdf') {
@@ -2161,7 +2210,7 @@
     downloadBytes(uint8, filename, mime);
   }
 
-  async function printPdfBytes(bytes, jobName = 'Vellum PDF Document') {
+  async function printPdfBytes(bytes, jobName = 'Vayu PDF Document') {
     const uint8 = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
     if (window.AndroidBridge && typeof window.AndroidBridge.printPdf === 'function') {
       try {
@@ -2178,7 +2227,7 @@
       showProgress('Preparing Print View', 'Rendering high-resolution pages...', 25);
       const doc = await window.pdfjsLib.getDocument({ data: uint8.slice() }).promise;
       const printArea = document.createElement('div');
-      printArea.id = 'vellumPrintArea';
+      printArea.id = 'vayuPrintArea';
       printArea.style.cssText = 'position:fixed;inset:0;background:#fff;z-index:9999;overflow:auto;';
       for (let i = 1; i <= doc.numPages; i++) {
         updateProgress(`Rendering page ${i} of ${doc.numPages}...`, Math.round((i / doc.numPages) * 85));
@@ -2466,7 +2515,7 @@
     }
 
     pdfDoc.setTitle(safeWinAnsi(heading || filename || 'Document'));
-    pdfDoc.setCreator('Vellum PDF Studio');
+    pdfDoc.setCreator('Vayu PDF Studio');
     const bytes = await pdfDoc.save();
     return bytes;
   }
@@ -2521,7 +2570,7 @@
       page.drawImage(img, { x, y, width: drawW, height: drawH });
     }
 
-    pdfDoc.setCreator('Vellum PDF Studio');
+    pdfDoc.setCreator('Vayu PDF Studio');
     return await pdfDoc.save();
   }
 
@@ -2680,48 +2729,68 @@
 
   async function protectPdfWithEncryption(bytes, userPassword, ownerPassword, permissions, sourcePassword = null) {
     if (!state.libs.pdfjs || !state.libs.jspdf) {
-      throw new Error('PDF.js and jsPDF are required for password encryption.');
+      throw new Error('PDF.js and jsPDF are required for password encryption. Check your internet connection.');
     }
     const opts = { data: bytes.slice() };
     if (sourcePassword) opts.password = sourcePassword;
     const srcDoc = await window.pdfjsLib.getDocument(opts).promise;
     const { jsPDF } = window.jspdf;
     let jspdfDoc = null;
+    let firstThumb = null;
 
     for (let i = 1; i <= srcDoc.numPages; i++) {
-      updateProgress(`Encrypting page ${i} of ${srcDoc.numPages}...`, Math.round((i / srcDoc.numPages) * 90));
+      updateProgress(`Encrypting page ${i} of ${srcDoc.numPages}...`, Math.round((i / srcDoc.numPages) * 82));
       const page = await srcDoc.getPage(i);
       const origVp = page.getViewport({ scale: 1 });
-      const renderVp = page.getViewport({ scale: 1.8 });
+      const renderVp = page.getViewport({ scale: 1.9 });
       const c = document.createElement('canvas');
-      c.width = Math.floor(renderVp.width);
-      c.height = Math.floor(renderVp.height);
+      c.width = Math.max(1, Math.floor(renderVp.width));
+      c.height = Math.max(1, Math.floor(renderVp.height));
       const ctx = c.getContext('2d');
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, c.width, c.height);
       await page.render({ canvasContext: ctx, viewport: renderVp }).promise;
       const imgData = c.toDataURL('image/jpeg', 0.92);
+      if (i === 1) firstThumb = c.toDataURL('image/jpeg', 0.55);
 
       const orient = origVp.width > origVp.height ? 'l' : 'p';
+      const fmt = [Math.min(origVp.width, origVp.height), Math.max(origVp.width, origVp.height)];
       if (!jspdfDoc) {
         jspdfDoc = new jsPDF({
           orientation: orient,
           unit: 'pt',
-          format: [origVp.width, origVp.height],
+          format: fmt,
           encryption: {
-            userPassword,
-            ownerPassword: ownerPassword || `${userPassword}_owner`,
-            userPermissions: permissions
+            userPassword: String(userPassword),
+            ownerPassword: String(ownerPassword || `${userPassword}_owner`),
+            userPermissions: Array.isArray(permissions) ? permissions : ['print']
           }
         });
       } else {
-        jspdfDoc.addPage([origVp.width, origVp.height], orient);
+        jspdfDoc.addPage(fmt, orient);
       }
       jspdfDoc.addImage(imgData, 'JPEG', 0, 0, origVp.width, origVp.height);
     }
+    const pageCount = srcDoc.numPages;
     srcDoc.destroy();
-    const arrBuf = jspdfDoc.output('arraybuffer');
-    return new Uint8Array(arrBuf);
+
+    const outBytes = new Uint8Array(jspdfDoc.output('arraybuffer'));
+    // Self-verify encryption with PDF.js
+    updateProgress('Verifying password lock...', 92);
+    let lockedVerified = false;
+    try {
+      const checkNoPw = await window.pdfjsLib.getDocument({ data: outBytes.slice() }).promise;
+      checkNoPw.destroy();
+    } catch (pwErr) {
+      if (pwErr && pwErr.name === 'PasswordException') lockedVerified = true;
+    }
+    if (!lockedVerified) {
+      throw new Error('Encryption verification failed: output PDF did not enforce password lock.');
+    }
+    const checkWithPw = await window.pdfjsLib.getDocument({ data: outBytes.slice(), password: String(userPassword) }).promise;
+    checkWithPw.destroy();
+
+    return { bytes: outBytes, pageCount, thumbnail: firstThumb };
   }
 
   async function unlockPdfWithPassword(bytes, password) {
@@ -3580,7 +3649,7 @@
         </div>
         <div class="field-group" style="margin-bottom:0;">
           <label class="field-label" for="hfFooter">Footer Text (optional)</label>
-          <input type="text" id="hfFooter" placeholder="e.g. Prepared by Vellum Studio" />
+          <input type="text" id="hfFooter" placeholder="e.g. Prepared by Vayu PDF" />
         </div>
       `,
       footerButtons: [
@@ -3803,8 +3872,8 @@
                 d.setAuthor(a);
                 d.setSubject(s);
                 if (k.trim()) d.setKeywords(k.split(',').map((x) => x.trim()).filter(Boolean));
-                d.setCreator(cr || 'Vellum PDF Studio');
-                d.setProducer(pr || 'Vellum PDF Studio');
+                d.setCreator(cr || 'Vayu PDF Studio');
+                d.setProducer(pr || 'Vayu PDF Studio');
                 return await d.save();
               }, 'Metadata Update');
             }
@@ -3826,85 +3895,161 @@
       return;
     }
 
-    openModal({
-      title: isAlreadyEncrypted ? 'Unlock Protected PDF' : 'Password Protect PDF',
-      bodyHtml: isAlreadyEncrypted ? `
-        <div class="notice-banner">Enter the current password to verify decryption and export an unlocked PDF copy. Note: unlocked copy re-renders pages at high DPI.</div>
-        <div class="field-group">
-          <label class="field-label" for="unlockPw">Current Password</label>
-          <input type="password" id="unlockPw" placeholder="Enter password..." />
-        </div>
-      ` : `
-        <div class="notice-banner">Uses jsPDF standard PDF encryption (RC4). Pages are rendered at high resolution before encryption.</div>
-        <div class="field-group">
-          <label class="field-label" for="protUserPw">Open Password (Required)</label>
-          <input type="password" id="protUserPw" placeholder="Password to open PDF..." />
-        </div>
-        <div class="field-group">
-          <label class="field-label" for="protOwnerPw">Owner / Permissions Password (Optional)</label>
-          <input type="password" id="protOwnerPw" placeholder="Master password..." />
-        </div>
-        <div style="display:flex;flex-wrap:wrap;gap:12px;font-size:13px;">
-          <label><input type="checkbox" id="permPrint" checked /> Allow Print</label>
-          <label><input type="checkbox" id="permCopy" /> Allow Copy</label>
-          <label><input type="checkbox" id="permModify" /> Allow Modify</label>
-        </div>
-      `,
-      footerButtons: [
-        { label: 'Cancel', className: 'btn-glass', onClick: closeModal },
-        {
-          label: isAlreadyEncrypted ? 'Unlock & Save' : 'Encrypt & Save',
-          className: 'btn-primary',
-          onClick: async () => {
-            try {
-              if (isAlreadyEncrypted) {
-                const pw = document.getElementById('unlockPw').value;
-                if (!pw) { toast('Enter password.', 'error'); return; }
-                closeModal();
-                showProgress('Unlocking PDF', 'Verifying password and rebuilding PDF...', 25);
-                const unlocked = await unlockPdfWithPassword(targetBytes, pw);
-                const outName = targetName.replace(/\.pdf$/i, '') + '_unlocked.pdf';
-                await savePdfResult(unlocked, outName, { autoDownload: true, openAfter: true });
+    let mode = isAlreadyEncrypted ? 'unlock' : 'lock';
+
+    const renderSecurityModal = () => {
+      const isUnlock = mode === 'unlock';
+      openModal({
+        title: isUnlock ? 'Unlock Protected PDF' : 'Lock PDF with Password',
+        bodyHtml: `
+          <div class="segmented" style="margin-bottom:14px;width:100%;display:grid;grid-template-columns:1fr 1fr;">
+            <button class="seg-btn ${!isUnlock ? 'active' : ''}" id="secModeLockBtn">Lock PDF</button>
+            <button class="seg-btn ${isUnlock ? 'active' : ''}" id="secModeUnlockBtn">Unlock PDF</button>
+          </div>
+          <div style="font-size:12px;color:var(--ink-muted);margin-bottom:10px;">Target: <strong>${escapeHtml(targetName)}</strong></div>
+          ${isUnlock ? `
+            <div class="notice-banner">Enter the document's current password to decrypt it and export an unlocked PDF copy to your Vault and Mobile Files.</div>
+            <div class="field-group">
+              <label class="field-label" for="unlockPw">Current Password</label>
+              <div style="display:flex;gap:8px;">
+                <input type="password" id="unlockPw" placeholder="Enter current PDF password..." style="flex:1;" />
+                <button class="btn-glass" type="button" id="toggleUnlockEye" style="min-width:60px;">Show</button>
+              </div>
+            </div>
+          ` : `
+            <div class="notice-banner">Creates a verified password-locked PDF (standard RC4 PDF encryption). Any PDF reader will require this password to open the file.</div>
+            <div class="field-group">
+              <label class="field-label" for="protUserPw">Open Password (Required)</label>
+              <div style="display:flex;gap:8px;">
+                <input type="password" id="protUserPw" placeholder="Enter password to lock PDF..." style="flex:1;" />
+                <button class="btn-glass" type="button" id="toggleLockEye" style="min-width:60px;">Show</button>
+              </div>
+              <div id="pwStrengthHint" style="font-size:11px;color:var(--ink-muted);">Minimum 4 characters recommended</div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="protConfirmPw">Confirm Open Password</label>
+              <input type="password" id="protConfirmPw" placeholder="Re-enter password..." />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="protOwnerPw">Owner / Permissions Password (Optional)</label>
+              <input type="password" id="protOwnerPw" placeholder="Leave blank to auto-generate..." />
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;font-size:13px;">
+              <label><input type="checkbox" id="permPrint" checked /> Allow Print</label>
+              <label><input type="checkbox" id="permCopy" /> Allow Copy</label>
+              <label><input type="checkbox" id="permModify" /> Allow Modify</label>
+            </div>
+          `}
+        `,
+        footerButtons: [
+          { label: 'Cancel', className: 'btn-glass', onClick: closeModal },
+          {
+            label: isUnlock ? 'Unlock & Save PDF' : 'Lock & Save PDF',
+            className: 'btn-primary',
+            onClick: async () => {
+              try {
+                if (isUnlock) {
+                  const pw = document.getElementById('unlockPw').value;
+                  if (!pw) { toast('Enter the current password.', 'error'); return; }
+                  closeModal();
+                  showProgress('Unlocking PDF', 'Decrypting and rebuilding PDF...', 25);
+                  const unlocked = await unlockPdfWithPassword(targetBytes, pw);
+                  const outName = targetName.replace(/\.pdf$/i, '') + '_unlocked.pdf';
+                  await savePdfResult(unlocked, outName, { autoDownload: true, openAfter: true });
+                  hideProgress();
+                  toast('PDF unlocked & saved to Downloads/Vayu PDF', 'success');
+                } else {
+                  const upw = document.getElementById('protUserPw').value;
+                  const cpw = document.getElementById('protConfirmPw').value;
+                  const opw = document.getElementById('protOwnerPw').value;
+                  if (!upw) { toast('Enter a password to lock the PDF.', 'error'); return; }
+                  if (upw !== cpw) { toast('Passwords do not match.', 'error'); return; }
+                  const perms = [];
+                  if (document.getElementById('permPrint').checked) perms.push('print');
+                  if (document.getElementById('permCopy').checked) perms.push('copy');
+                  if (document.getElementById('permModify').checked) perms.push('modify');
+                  closeModal();
+                  showProgress('Locking PDF', 'Encrypting pages & verifying lock...', 15);
+                  const res = await protectPdfWithEncryption(
+                    targetBytes,
+                    upw,
+                    opw,
+                    perms,
+                    state.workspace.password || null
+                  );
+                  const outName = targetName.replace(/\.pdf$/i, '') + '_locked.pdf';
+                  const rec = {
+                    id: `doc_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+                    name: outName,
+                    bytes: res.bytes.buffer.slice(res.bytes.byteOffset, res.bytes.byteOffset + res.bytes.byteLength),
+                    size: res.bytes.byteLength,
+                    pageCount: res.pageCount || 1,
+                    createdAt: Date.now(),
+                    updatedAt: Date.now(),
+                    thumbnailDataUrl: res.thumbnail,
+                    status: 'Password Locked',
+                    isEncrypted: true
+                  };
+                  await vaultPut(rec);
+                  downloadBytes(res.bytes, outName, 'application/pdf');
+                  hideProgress();
+
+                  openModal({
+                    title: 'PDF Locked Successfully',
+                    bodyHtml: `
+                      <div class="notice-banner">
+                        <strong>${escapeHtml(outName)}</strong> (${res.pageCount} pages, ${formatBytes(res.bytes.byteLength)}) has been encrypted, verified with password protection, and saved to Downloads/Vayu PDF.
+                      </div>
+                    `,
+                    footerButtons: [
+                      { label: 'Done', className: 'btn-glass', onClick: closeModal },
+                      { label: 'Save to Files...', className: 'btn-glass', onClick: () => saveFileAsBytes(res.bytes, outName, 'application/pdf') },
+                      { label: 'Share Locked PDF', className: 'btn-primary', onClick: () => shareBytes(res.bytes, outName, 'application/pdf') }
+                    ]
+                  });
+                }
+              } catch (err) {
                 hideProgress();
-                toast('Password removed successfully', 'success');
-              } else {
-                const upw = document.getElementById('protUserPw').value;
-                const opw = document.getElementById('protOwnerPw').value;
-                if (!upw) { toast('Enter an open password.', 'error'); return; }
-                const perms = [];
-                if (document.getElementById('permPrint').checked) perms.push('print');
-                if (document.getElementById('permCopy').checked) perms.push('copy');
-                if (document.getElementById('permModify').checked) perms.push('modify');
-                closeModal();
-                showProgress('Encrypting PDF', 'Applying password protection...', 20);
-                const encrypted = await protectPdfWithEncryption(targetBytes, upw, opw, perms);
-                const outName = targetName.replace(/\.pdf$/i, '') + '_protected.pdf';
-                // Store protected record properly marked
-                const rec = {
-                  id: `doc_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-                  name: outName,
-                  bytes: encrypted.buffer.slice(encrypted.byteOffset, encrypted.byteOffset + encrypted.byteLength),
-                  size: encrypted.byteLength,
-                  pageCount: state.workspace.pageCount || 1,
-                  createdAt: Date.now(),
-                  updatedAt: Date.now(),
-                  thumbnailDataUrl: null,
-                  status: 'Password Protected',
-                  isEncrypted: true
-                };
-                await vaultPut(rec);
-                downloadBytes(encrypted, outName, 'application/pdf');
-                hideProgress();
-                toast('Encrypted PDF saved & downloaded', 'success');
+                toast(`Security operation failed: ${err.message}`, 'error');
               }
-            } catch (err) {
-              hideProgress();
-              toast(`Security operation failed: ${err.message}`, 'error');
             }
           }
-        }
-      ]
-    });
+        ]
+      });
+
+      document.getElementById('secModeLockBtn').addEventListener('click', () => { mode = 'lock'; renderSecurityModal(); });
+      document.getElementById('secModeUnlockBtn').addEventListener('click', () => { mode = 'unlock'; renderSecurityModal(); });
+
+      if (isUnlock) {
+        const inp = document.getElementById('unlockPw');
+        const eye = document.getElementById('toggleUnlockEye');
+        eye.addEventListener('click', () => {
+          const show = inp.type === 'password';
+          inp.type = show ? 'text' : 'password';
+          eye.textContent = show ? 'Hide' : 'Show';
+        });
+      } else {
+        const inp = document.getElementById('protUserPw');
+        const cInp = document.getElementById('protConfirmPw');
+        const eye = document.getElementById('toggleLockEye');
+        const hint = document.getElementById('pwStrengthHint');
+        eye.addEventListener('click', () => {
+          const show = inp.type === 'password';
+          inp.type = show ? 'text' : 'password';
+          cInp.type = show ? 'text' : 'password';
+          eye.textContent = show ? 'Hide' : 'Show';
+        });
+        inp.addEventListener('input', () => {
+          const v = inp.value;
+          if (!v) hint.textContent = 'Minimum 4 characters recommended';
+          else if (v.length < 6) hint.textContent = 'Strength: Basic (consider 8+ characters)';
+          else if (/[A-Z]/.test(v) && /\d/.test(v) && v.length >= 8) hint.textContent = 'Strength: Strong';
+          else hint.textContent = 'Strength: Good';
+        });
+      }
+    };
+
+    renderSecurityModal();
   }
   /* =========================================================
      11. STANDALONE STUDIO TOOL MODALS
@@ -4030,7 +4175,7 @@
       footerButtons: [
         { label: 'Cancel', className: 'btn-glass', onClick: closeModal },
         {
-          label: 'Create & Open',
+          label: 'Create & Save PDF',
           className: 'btn-primary',
           onClick: async () => {
             const filename = document.getElementById('tcFileName').value.trim() || 'Document';
@@ -4050,9 +4195,8 @@
             try {
               showProgress('Creating PDF', 'Typesetting multi-page document...', 45);
               const bytes = await buildPdfFromText({ filename, heading, body, pageSize, customW, customH, orientation, margin, fontSize });
-              await savePdfResult(bytes, filename, { openAfter: true });
+              await savePdfResult(bytes, filename, { openAfter: true, autoDownload: true });
               hideProgress();
-              toast('PDF created successfully', 'success');
             } catch (err) {
               hideProgress();
               toast(`Creation failed: ${err.message}`, 'error');
@@ -4197,14 +4341,19 @@
     renderImgQueue();
   }
 
-  function openHtmlToPdfModal(prefillHtml = '') {
-    const sample = prefillHtml || '<h1>Project Proposal</h1>\n<p>Prepared with <strong>Vellum PDF Studio</strong>. Edit or paste your HTML markup here.</p>\n<ul><li>Local sanitized rendering</li><li>Multi-page pagination</li></ul>';
+  function openHtmlToPdfModal(prefillHtml = '', prefillName = 'HTML_Document') {
+    const sample = prefillHtml || '<h1>Project Proposal</h1>\n<p>Prepared with <strong>Vayu PDF Studio</strong>. Upload an HTML file or edit markup below.</p>\n<ul><li>Local sanitized rendering</li><li>Multi-page pagination</li></ul>';
     openModal({
       title: 'HTML to PDF & Webpage Print',
       bodyHtml: `
+        <div style="margin-bottom:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <button class="btn-glass" id="htmlUploadFileBtn" type="button" style="flex:1;">Upload .HTML / .HTM File</button>
+          <input type="file" id="htmlFileUploadInput" class="hidden" accept=".html,.htm,text/html,application/xhtml+xml" />
+        </div>
+        <div id="htmlUploadBadge" class="notice-banner hidden" style="margin-bottom:12px;"></div>
         <div class="field-group">
           <label class="field-label" for="htmlPdfName">Output File Name</label>
-          <input type="text" id="htmlPdfName" value="HTML_Document" />
+          <input type="text" id="htmlPdfName" value="${escapeHtml(prefillName)}" />
         </div>
         <div class="field-group">
           <label class="field-label" for="htmlMarkupInput">HTML Content (Sanitized before rendering)</label>
@@ -4247,14 +4396,14 @@
           }
         },
         {
-          label: 'Convert to PDF',
+          label: 'Convert & Save PDF',
           className: 'btn-primary',
           onClick: async () => {
             const raw = document.getElementById('htmlMarkupInput').value;
             const name = document.getElementById('htmlPdfName').value.trim() || 'HTML_Document';
             const pageSize = document.getElementById('htmlPageSize').value;
             const orientation = document.getElementById('htmlOrient').value;
-            if (!raw.trim()) { toast('Enter HTML content.', 'error'); return; }
+            if (!raw.trim()) { toast('Enter or upload HTML content.', 'error'); return; }
             closeModal();
             try {
               showProgress('Rendering HTML', 'Converting sanitized layout to PDF...', 45);
@@ -4268,6 +4417,29 @@
           }
         }
       ]
+    });
+
+    const htmlInput = document.getElementById('htmlFileUploadInput');
+    const badge = document.getElementById('htmlUploadBadge');
+    document.getElementById('htmlUploadFileBtn').addEventListener('click', () => htmlInput.click());
+    htmlInput.addEventListener('change', async () => {
+      const f = htmlInput.files && htmlInput.files[0];
+      htmlInput.value = '';
+      if (!f) return;
+      if (!/\.(html?|xhtml|txt)$/i.test(f.name) && !(f.type || '').includes('html')) {
+        toast('Please select a valid .html or .htm file.', 'error');
+        return;
+      }
+      try {
+        const text = await f.text();
+        document.getElementById('htmlMarkupInput').value = text;
+        document.getElementById('htmlPdfName').value = f.name.replace(/\.(html?|xhtml)$/i, '') || 'HTML_Document';
+        badge.textContent = `Loaded HTML file: ${f.name} (${formatBytes(f.size)})`;
+        badge.classList.remove('hidden');
+        toast(`Loaded ${f.name}`, 'success');
+      } catch (err) {
+        toast(`Failed to read HTML file: ${err.message}`, 'error');
+      }
     });
   }
 
@@ -4659,7 +4831,7 @@
     { id: 'watermark_pdf', cat: 'edit', tone: 'blue', icon: 'watermark', title: 'Watermark', desc: 'Stamp diagonal text across pages', quick: false, run: () => openVaultPickerModal('Select PDF to Watermark', async (d) => { await openDocumentRecord(d); openWatermarkModal(); }) },
     { id: 'manage_pages', cat: 'manage', tone: 'teal', icon: 'pages', title: 'Organize Pages', desc: 'Reorder, rotate, duplicate & delete pages', quick: false, run: () => openVaultPickerModal('Select PDF to Organize', async (d) => { await openDocumentRecord(d); openPageManagerModal(); }) },
     { id: 'metadata_pdf', cat: 'manage', tone: 'navy', icon: 'meta', title: 'Edit Metadata', desc: 'Inspect and update title, author & tags', quick: false, run: () => openVaultPickerModal('Select PDF for Metadata', async (d) => { await openDocumentRecord(d); openMetadataModal(); }) },
-    { id: 'protect_pdf', cat: 'security', tone: 'gold', icon: 'lock', title: 'Protect / Unlock', desc: 'Encrypt PDF or unlock with password', quick: false, run: () => openVaultPickerModal('Select PDF for Security', (d) => openProtectUnlockModal(d), true) },
+    { id: 'protect_pdf', cat: 'security', tone: 'gold', icon: 'lock', title: 'Lock / Unlock PDF', desc: 'Password-encrypt or unlock PDFs safely', quick: true, run: () => openVaultPickerModal('Select PDF to Lock or Unlock', (d) => openProtectUnlockModal(d), true) },
     { id: 'print_pdf', cat: 'security', tone: 'blue', icon: 'print', title: 'Print PDF', desc: 'Send PDF directly to system print sheet', quick: false, run: () => openVaultPickerModal('Select PDF to Print', (d) => printPdfBytes(new Uint8Array(d.bytes), d.name)) }
   ];
 
@@ -4736,7 +4908,10 @@
           <button class="mini-btn" data-act="share" title="Share" aria-label="Share">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
           </button>
-          <button class="mini-btn" data-act="dl" title="Download" aria-label="Download">
+          <button class="mini-btn" data-act="saveas" title="Save to Files" aria-label="Save to Files">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          </button>
+          <button class="mini-btn" data-act="dl" title="Save to Downloads" aria-label="Save to Downloads">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           </button>
           <button class="mini-btn" data-act="del" title="Delete" aria-label="Delete" style="color:var(--accent-danger);">
@@ -4745,6 +4920,7 @@
         </div>
       `;
       card.querySelector('.file-main').addEventListener('click', () => openDocumentRecord(doc));
+      card.querySelector('[data-act="saveas"]').addEventListener('click', () => saveFileAsBytes(new Uint8Array(doc.bytes), doc.name, 'application/pdf'));
       card.querySelector('[data-act="dl"]').addEventListener('click', () => downloadBytes(new Uint8Array(doc.bytes), doc.name, 'application/pdf'));
       card.querySelector('[data-act="share"]').addEventListener('click', () => shareBytes(new Uint8Array(doc.bytes), doc.name, 'application/pdf'));
       card.querySelector('[data-act="del"]').addEventListener('click', () => {
@@ -4930,7 +5106,7 @@
             onClick: async () => {
               closeModal();
               await vaultClearAll();
-              localStorage.removeItem('vellum_pdf_settings_v1');
+              localStorage.removeItem('vayu_pdf_settings_v1');
               state.settings = { ...DEFAULT_SETTINGS };
               applyTheme('auto');
               applyI18n('en');
@@ -4960,6 +5136,9 @@
     });
     document.getElementById('wsShareBtn').addEventListener('click', () => {
       if (state.workspace.bytes) shareBytes(state.workspace.bytes, state.workspace.name, 'application/pdf');
+    });
+    document.getElementById('wsSaveAsBtn').addEventListener('click', () => {
+      if (state.workspace.bytes) saveFileAsBytes(state.workspace.bytes, state.workspace.name, 'application/pdf');
     });
     document.getElementById('wsDownloadBtn').addEventListener('click', () => {
       if (state.workspace.bytes) downloadBytes(state.workspace.bytes, state.workspace.name, 'application/pdf');
@@ -5058,11 +5237,14 @@
       });
     });
 
-    // Safe area insets injected from Android if available
-    window.VellumHost = {
+    // Safe area insets & native save callbacks from Android
+    window.VayuHost = {
       setSafeInsets: (topPx, bottomPx) => {
         document.documentElement.style.setProperty('--safe-top', `${topPx}px`);
         document.documentElement.style.setProperty('--safe-bottom', `${bottomPx}px`);
+      },
+      onNativeSaveResult: (ok, message) => {
+        toast(message || (ok ? 'Saved to Files' : 'Save failed'), ok ? 'success' : 'error', 3800);
       },
       handleBackPress: () => {
         if (document.getElementById('modalBackdrop').classList.contains('open')) {
@@ -5087,6 +5269,8 @@
         e.returnValue = '';
       }
     });
+
+    window.addEventListener('load', checkLibraries);
 
     if (window.matchMedia) {
       window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {

@@ -22,6 +22,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "Vellum PDF"
+rootProject.name = "Vayu PDF"
 
 include(":app")

@@ -62,7 +62,7 @@ jobs:
             APK_SRC="app/build/outputs/apk/debug/app-debug.apk"
           fi
           mkdir -p release-assets
-          cp "$APK_SRC" "release-assets/vellum-pdf-studio.apk"
+          cp "$APK_SRC" "release-assets/vayu-pdf.apk"
 
       - name: Determine release tag
         id: meta
@@ -76,13 +76,13 @@ jobs:
       - name: Upload APK workflow artifact
         uses: actions/upload-artifact@v4
         with:
-          name: vellum-pdf-studio-apk
-          path: release-assets/vellum-pdf-studio.apk
+          name: vayu-pdf-apk
+          path: release-assets/vayu-pdf.apk
 
       - name: Publish APK to GitHub Releases
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.meta.outputs.tag }}
-          name: Vellum PDF Studio ${{ steps.meta.outputs.tag }}
-          files: release-assets/vellum-pdf-studio.apk
+          name: Vayu PDF ${{ steps.meta.outputs.tag }}
+          files: release-assets/vayu-pdf.apk
           generate_release_notes: true

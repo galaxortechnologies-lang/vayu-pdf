@@ -1,5 +1,5 @@
 {
-  "name": "Vellum PDF",
+  "name": "Vayu PDF",
   "description": "Liquid Glass mobile PDF studio for creating, editing, merging, splitting, compressing, converting, and signing PDF documents locally.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
