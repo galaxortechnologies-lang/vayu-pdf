@@ -3,6 +3,6 @@
     <item
         android:width="66dp"
         android:height="66dp"
-        android:drawable="@drawable/ic_launcher_art_1796397893943"
+        android:drawable="@drawable/ic_launcher_vayu_logo"
         android:gravity="center" />
 </layer-list>

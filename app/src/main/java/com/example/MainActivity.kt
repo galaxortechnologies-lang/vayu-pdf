@@ -60,6 +60,10 @@ class MainActivity : ComponentActivity() {
     @Suppress("DEPRECATION")
     window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
     enableEdgeToEdge()
+    WindowCompat.getInsetsController(window, window.decorView).apply {
+      isAppearanceLightStatusBars = true
+      isAppearanceLightNavigationBars = true
+    }
     setContent {
       MyApplicationTheme {
         PdfStudioScreen(activity = this)
@@ -71,8 +75,7 @@ class MainActivity : ComponentActivity() {
 @SuppressLint("SetJavaScriptEnabled")
 @Composable
 fun PdfStudioScreen(activity: ComponentActivity) {
-  val systemDark = isSystemInDarkTheme()
-  var isDarkUi by remember { mutableStateOf(systemDark) }
+  var isDarkUi by remember { mutableStateOf(false) }
   val shellBg = if (isDarkUi) Color(0xFF070B14) else Color(0xFFEEF1F7)
 
   var webViewRef by remember { mutableStateOf<WebView?>(null) }
@@ -155,6 +158,7 @@ fun PdfStudioScreen(activity: ComponentActivity) {
             allowContentAccess = true
             useWideViewPort = true
             loadWithOverviewMode = true
+            cacheMode = WebSettings.LOAD_DEFAULT
             mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
           }
 

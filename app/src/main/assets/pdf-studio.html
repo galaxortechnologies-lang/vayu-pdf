@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="auto">
+<html lang="en" data-theme="light" data-resolved-theme="light">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
-<meta name="theme-color" content="#0b132b" />
+<meta name="theme-color" content="#eef1f7" />
 <title>Vayu PDF Studio</title>
 <style>
   :root {
@@ -134,30 +134,43 @@
   .ambient-orb {
     position: absolute;
     border-radius: 50%;
-    filter: blur(70px);
-    opacity: 0.9;
-    transform: translateZ(0);
+    filter: blur(56px);
+    opacity: 0.85;
+    transform: translate3d(0, 0, 0);
+    will-change: transform;
   }
   .ambient-orb-1 {
-    width: 420px;
-    height: 420px;
+    width: 400px;
+    height: 400px;
     top: -140px;
     left: -100px;
     background: var(--bg-orb-1);
+    animation: orbDriftA 22s ease-in-out infinite;
   }
   .ambient-orb-2 {
-    width: 360px;
-    height: 360px;
+    width: 340px;
+    height: 340px;
     bottom: 8%;
     right: -110px;
     background: var(--bg-orb-2);
+    animation: orbDriftB 26s ease-in-out infinite;
   }
 
-  /* Liquid Glass Surface Primitives */
+  @keyframes orbDriftA {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+    50% { transform: translate3d(34px, 24px, 0) scale(1.07); }
+  }
+
+  @keyframes orbDriftB {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+    50% { transform: translate3d(-28px, -30px, 0) scale(1.06); }
+  }
+
+  /* Liquid Glass Surface Primitives (tuned for 60fps mobile WebView) */
   .glass-panel {
     background: var(--glass-bg);
-    backdrop-filter: blur(20px) saturate(160%);
-    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    backdrop-filter: blur(16px) saturate(150%);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
     border: 1px solid var(--glass-border);
     box-shadow: var(--glass-specular), var(--glass-shadow);
     border-radius: var(--radius-lg);
@@ -165,8 +178,8 @@
 
   .glass-elevated {
     background: var(--glass-bg-elevated);
-    backdrop-filter: blur(26px) saturate(175%);
-    -webkit-backdrop-filter: blur(26px) saturate(175%);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
     border: 1px solid var(--glass-border);
     box-shadow: var(--glass-specular), var(--glass-shadow-lg);
     border-radius: var(--radius-xl);
@@ -174,8 +187,8 @@
 
   .glass-subtle {
     background: var(--glass-bg-subtle);
-    backdrop-filter: blur(14px) saturate(145%);
-    -webkit-backdrop-filter: blur(14px) saturate(145%);
+    backdrop-filter: blur(10px) saturate(135%);
+    -webkit-backdrop-filter: blur(10px) saturate(135%);
     border: 1px solid var(--glass-border);
     box-shadow: var(--glass-specular);
     border-radius: var(--radius-md);
@@ -208,6 +221,7 @@
     justify-content: space-between;
     gap: 8px;
     border-radius: var(--radius-pill);
+    transform: translateZ(0);
   }
 
   .brand {
@@ -218,16 +232,29 @@
   }
 
   .brand-mark {
-    width: 34px;
-    height: 34px;
+    width: 36px;
+    height: 36px;
     border-radius: 10px;
-    background: linear-gradient(145deg, #0f1b38, #1c2e58);
-    border: 1px solid rgba(212, 175, 55, 0.45);
+    background: #F9EFDD;
+    border: 1px solid rgba(182, 141, 44, 0.45);
     display: grid;
     place-items: center;
-    color: #f8fafc;
-    box-shadow: 0 4px 12px rgba(11, 19, 43, 0.25);
+    overflow: hidden;
+    padding: 0;
+    box-shadow: 0 4px 12px rgba(11, 19, 43, 0.16);
     flex-shrink: 0;
+    transition: transform 220ms var(--ease-spring);
+  }
+
+  .brand-mark:active {
+    transform: scale(0.94);
+  }
+
+  .brand-mark img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
   }
 
   .brand-text {
@@ -278,20 +305,33 @@
   .view-section {
     display: none;
     opacity: 0;
-    transform: translateY(8px);
-    transition: opacity 220ms var(--ease-spring), transform 220ms var(--ease-spring);
+    transform: translate3d(0, 10px, 0);
   }
 
   .view-section.active {
     display: block;
-    opacity: 1;
-    transform: translateY(0);
-    animation: viewEnter 240ms var(--ease-spring) forwards;
+    animation: viewEnter 260ms var(--ease-spring) forwards;
+    will-change: transform, opacity;
   }
 
   @keyframes viewEnter {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
+    from { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.992); }
+    to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  }
+
+  @keyframes cardReveal {
+    from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.97); }
+    to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  }
+
+  @keyframes pageAppear {
+    from { opacity: 0.4; transform: translate3d(0, 6px, 0) scale(0.985); }
+    to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  }
+
+  @keyframes badgeFloat {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, -2px, 0); }
   }
 
   /* Typography & Headers */
@@ -445,6 +485,7 @@
     letter-spacing: 0.04em;
     text-transform: uppercase;
     width: fit-content;
+    animation: badgeFloat 4.2s ease-in-out infinite;
   }
 
   .hero-title {
@@ -538,10 +579,14 @@
     gap: 10px;
     min-height: 118px;
     position: relative;
+    contain: layout style;
+    transition: transform 180ms var(--ease-spring), background-color 180ms ease, box-shadow 180ms ease;
+    animation: cardReveal 320ms var(--ease-spring) both;
+    animation-delay: calc(var(--stagger-i, 0) * 28ms);
   }
 
   .action-card:hover {
-    transform: translateY(-2px);
+    transform: translate3d(0, -2px, 0);
     background: var(--glass-bg-elevated);
   }
 
@@ -551,6 +596,11 @@
     border-radius: 12px;
     display: grid;
     place-items: center;
+    transition: transform 200ms var(--ease-spring);
+  }
+
+  .action-card:hover .action-icon {
+    transform: scale(1.06);
   }
 
   .tone-navy { background: rgba(20, 36, 75, 0.12); color: var(--accent-navy); }
@@ -585,6 +635,14 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
+    contain: layout style;
+    transition: transform 180ms var(--ease-spring), background-color 180ms ease;
+    animation: cardReveal 280ms var(--ease-spring) both;
+    animation-delay: calc(var(--stagger-i, 0) * 26ms);
+  }
+
+  .file-card:hover {
+    transform: translate3d(0, -1px, 0);
   }
 
   .file-main {
@@ -767,6 +825,7 @@
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 4px;
+    transform: translateZ(0);
   }
 
   .nav-item {
@@ -780,12 +839,21 @@
     font-weight: 600;
     color: var(--ink-muted);
     min-height: 48px;
+    transition: transform 180ms var(--ease-spring), background-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+  }
+
+  .nav-item svg {
+    transition: transform 220ms var(--ease-spring);
   }
 
   .nav-item.active {
     background: var(--glass-bg-elevated);
     color: var(--ink-primary);
     box-shadow: var(--glass-specular), 0 4px 12px rgba(11, 19, 43, 0.12);
+  }
+
+  .nav-item.active svg {
+    transform: translateY(-1px) scale(1.08);
   }
 
   /* Segmented Control */
@@ -965,6 +1033,11 @@
     overflow: hidden;
     touch-action: pan-x pan-y;
     flex-shrink: 0;
+    transform: translateZ(0);
+  }
+
+  .page-frame.page-turn {
+    animation: pageAppear 220ms var(--ease-spring);
   }
 
   .page-frame.draw-active {
@@ -1061,12 +1134,14 @@
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    animation: sheetUp 220ms var(--ease-spring);
+    transform: translateZ(0);
+    will-change: transform, opacity;
+    animation: sheetUp 240ms var(--ease-spring);
   }
 
   @keyframes sheetUp {
-    from { opacity: 0; transform: translateY(18px) scale(0.98); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
+    from { opacity: 0; transform: translate3d(0, 20px, 0) scale(0.975); }
+    to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
   }
 
   .modal-header {
@@ -1311,11 +1386,7 @@
     <div class="topbar-inner glass-panel">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-            <polyline points="14 2 14 8 20 8"/>
-            <path d="M9 15l3-3 3 3"/>
-          </svg>
+          <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCABQAFADASIAAhEBAxEB/8QAHQAAAQQDAQEAAAAAAAAAAAAAAgABAwkGBwgFBP/EADsQAAEDBAADAwYNBAMAAAAAAAECAwQABQYRBxIxEyFBCDJRYXWBFBUWFyInN0JSVnGz0jODkZWhssH/xAAaAQACAwEBAAAAAAAAAAAAAAAAAgEEBQMG/8QAJBEAAwACAQMDBQAAAAAAAAAAAAECAxExBBITBUFRITIzYbH/2gAMAwEAAhEDEQA/AOtANU4pCiSKz0iyICnApwKICmSADVPo0YTT8tGiNkdMRUmqbVGiSLVCRUhFCaUBJFGkUyaNIpkiDzsou8fHsYud+lpUqPbojklxKeqghJVofrquBMg8pbizdrw/MiZD8UxlqPZRIrDfI2nwG1JJJ9ZNdvccR9TGY+xZX7aqq+ZPStT0/FFJulsp9TbWkmbih8feLq/PzWYf7LX8a215OvGHOb1xDYtuQ31y5QXY7hU062gaKRsEEAEGuU4jmqzzhLk0bG82hXOW52ccBTa1/gChrZ9W9VtVhxPBaULevgz1d+Wd09bLIYcliYz2rC+Yb0R4pPoNSEVpKwcWsTbaRJZymzokJABbclpSl5P4T393qPh+mxW3sZvlsySxRr1aJCJEOQCULSoHvBIUNju2CCK8veKpW2jZm03pM+0io1CpTUZrixxJqRHWgTRooQGJccfsXzL2LK/bVVbGHFjlk9t8n/u6+NC5vx8zk/536qsn45fYvmXsWV+2qq08RTkKxITYbYZ3m9rqCiRy9deck68a1ei/Gynn+5HvOqib+icN/tl7/wBr43i9NmM2q3wbdKkyVJS0IKFqUVE9yRs9fdUVwXlXw5q0TbR2MyVpLTBtrbbjnN3Dl0kH/FdK8HsJxvhHjDuaZm+z8aJb2pXndhvo00PvLPTY69OlXHm8S3y/Y4LF5Hr2NK5Lwg4gY1j71+vlnZg29rXM45MZ2SeiQkK2pR9A767Q8kyFKg8BbCxNYUw8S+soV1AU6ojfo7q1RLhZBndxYy/MYy4UJn6VlsiukZB6POjxdUO/1V0FwmHLgcJPoU5/3NUur6qsuPtosYcCiu5GTqqJXjUiqjVWYW0JNGk1Gk0YqEBiXHE/UxmXsWV+2qq+eCGYwsXvEiPcQURp/Ikv7/pKTvRI9Hf7qsT4n2uVfOG2SWaCnnlzbXIYYT+Jam1AD3nVVWyo78OU7ElsuMSGVlDjTiSlSFA6IIPQ1p9FKuKllXM3NJo7MXdLNEifKC4COUQGlOoklIUpCSO/lPr9XWj4BQI3F27SuIGROh632aYY9ps5G22XAkK7dzwWvShrwFcowMjvUvGl4n8JbVEdcQpKnnQgNAHeuYnXLvR91b3wPjJhnB3hgnHMeWcmv761SJTrQLcVLygBrnOipKQAO4d+uo3RWColqfq3/Bpyqnt8G2/KAzS14RYnZspSXJbu0Q42/pPL/iPE1lfkk3KXd+BVouU90uyZEiUtxR9JfX/geFV+Z1l19zbInr3f5ipUt06QkDSGk+CEJ8BVhPkq2O449wGxy33WOuPKU25IU0saUhLjilpBHgeUg6pM+FYsKT5bCMjyX+jZ5qNXSiJoDWe2WBkmjSajBpA0qJJga8K74Xh94mqm3XFrJOlL856RBbWtX6kjZr2gqnBppprgjWzGfm34efkfG/8AWtfxpfNvw9/I+N/61r+NZPulum8lfJHavgx2FgODQpTcqHh2PsPtnmQ43b2kqSfSDy9xrI90PNQ7pXTfIJa4HJoDSJpt91KSf//Z" alt="Vayu PDF logo" />
         </div>
         <div class="brand-text">
           <div class="brand-title">Vayu PDF</div>
@@ -1535,7 +1606,7 @@
       <div class="glass-panel" style="padding:18px;">
         <div style="font-size:15px;font-weight:700;margin-bottom:6px;">About Vayu PDF Studio</div>
         <div style="font-size:13px;color:var(--ink-secondary);line-height:1.6;">
-          <div>Version: <strong>2.5.0 Studio (Single-File Architecture)</strong></div>
+          <div>Version: <strong>2.5.1 Studio (Single-File Architecture)</strong></div>
           <div>Rendering Engine: PDF.js v3.11.174 &bull; Document Core: pdf-lib v1.17.1</div>
           <div>Security &amp; Export: jsPDF v2.5.2 &bull; HTML Capture: html2canvas v1.4.1 &bull; OCR: Tesseract.js v5.1.1</div>
           <div id="libraryHealthSummary" style="margin-top:8px;font-size:12px;color:var(--ink-muted);">Checking library readiness...</div>
@@ -1683,11 +1754,11 @@
 <input type="file" id="wsInsertImageInput" class="hidden" accept="image/jpeg,image/png,image/webp" />
 
 <!-- PINNED CDN LIBRARIES -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" referrerpolicy="no-referrer"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" referrerpolicy="no-referrer"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js" referrerpolicy="no-referrer"></script>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" referrerpolicy="no-referrer"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js" referrerpolicy="no-referrer"></script>
 <script>
 (() => {
   'use strict';
@@ -1695,7 +1766,7 @@
   /* =========================================================
      1. STATE, CONFIG & LIBRARY VERIFICATION
      ========================================================= */
-  const APP_VERSION = '2.4.0';
+  const APP_VERSION = '2.5.1';
   const PDFJS_WORKER = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
   const PAGE_SIZES = {
@@ -1809,7 +1880,7 @@
   };
 
   const DEFAULT_SETTINGS = {
-    theme: 'auto',
+    theme: 'light',
     language: 'en',
     pageSize: 'A4',
     orientation: 'portrait',
@@ -1872,16 +1943,113 @@
     } catch { /* ignore storage quota */ }
   }
 
+  function getJsPDFCtor() {
+    if (window.jspdf && typeof window.jspdf.jsPDF === 'function') return window.jspdf.jsPDF;
+    if (window.jspdf && typeof window.jspdf.default === 'function') return window.jspdf.default;
+    if (typeof window.jsPDF === 'function') return window.jsPDF;
+    return null;
+  }
+
+  const CDN_MIRRORS = {
+    pdfjs: [
+      'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
+      'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js',
+      'https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.min.js'
+    ],
+    pdflib: [
+      'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js',
+      'https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js',
+      'https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js'
+    ],
+    jspdf: [
+      'https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js',
+      'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js',
+      'https://unpkg.com/jspdf@2.5.2/dist/jspdf.umd.min.js'
+    ],
+    html2canvas: [
+      'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js',
+      'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js',
+      'https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js'
+    ],
+    tesseract: [
+      'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js',
+      'https://unpkg.com/tesseract.js@5.1.1/dist/tesseract.min.js'
+    ]
+  };
+
+  function isLibLoaded(key) {
+    if (key === 'pdfjs') return typeof window.pdfjsLib !== 'undefined';
+    if (key === 'pdflib') return typeof window.PDFLib !== 'undefined';
+    if (key === 'jspdf') return getJsPDFCtor() !== null;
+    if (key === 'html2canvas') return typeof window.html2canvas === 'function';
+    if (key === 'tesseract') return typeof window.Tesseract !== 'undefined';
+    return false;
+  }
+
+  function loadScriptOnce(url, timeoutMs = 9000) {
+    return new Promise((resolve) => {
+      const s = document.createElement('script');
+      let done = false;
+      const finish = (ok) => {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        resolve(ok);
+      };
+      const timer = setTimeout(() => finish(false), timeoutMs);
+      s.src = url;
+      s.async = true;
+      s.referrerPolicy = 'no-referrer';
+      s.onload = () => finish(true);
+      s.onerror = () => finish(false);
+      document.head.appendChild(s);
+    });
+  }
+
+  const _pendingLibLoads = {};
+  async function ensureLibraries(requiredKeys = []) {
+    checkLibraries();
+    const tasks = requiredKeys.map(async (key) => {
+      if (isLibLoaded(key)) return true;
+      if (_pendingLibLoads[key]) return _pendingLibLoads[key];
+      _pendingLibLoads[key] = (async () => {
+        const urls = CDN_MIRRORS[key] || [];
+        for (const url of urls) {
+          if (isLibLoaded(key)) return true;
+          await loadScriptOnce(url);
+          if (isLibLoaded(key)) {
+            if (key === 'pdfjs' && url.includes('pdfjs-dist')) {
+              try {
+                window.pdfjsLib.GlobalWorkerOptions.workerSrc = url.replace('pdf.min.js', 'pdf.worker.min.js');
+              } catch { /* ignore */ }
+            }
+            return true;
+          }
+        }
+        return isLibLoaded(key);
+      })();
+      try {
+        return await _pendingLibLoads[key];
+      } finally {
+        delete _pendingLibLoads[key];
+      }
+    });
+    await Promise.all(tasks);
+    checkLibraries();
+  }
+
   function checkLibraries() {
     state.libs.pdfjs = typeof window.pdfjsLib !== 'undefined';
     state.libs.pdflib = typeof window.PDFLib !== 'undefined';
-    state.libs.jspdf = typeof window.jspdf !== 'undefined' && typeof window.jspdf.jsPDF === 'function';
+    state.libs.jspdf = getJsPDFCtor() !== null;
     state.libs.html2canvas = typeof window.html2canvas === 'function';
     state.libs.tesseract = typeof window.Tesseract !== 'undefined';
 
     if (state.libs.pdfjs) {
       try {
-        window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER;
+        if (!window.pdfjsLib.GlobalWorkerOptions.workerSrc) {
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER;
+        }
       } catch { /* ignore */ }
     }
 
@@ -1898,7 +2066,7 @@
       const statusList = [
         `PDF.js: ${state.libs.pdfjs ? 'Loaded' : 'Unavailable'}`,
         `pdf-lib: ${state.libs.pdflib ? 'Loaded' : 'Unavailable'}`,
-        `jsPDF: ${state.libs.jspdf ? 'Loaded' : 'Unavailable'}`,
+        `jsPDF / Lock: ${state.libs.jspdf ? 'Loaded' : 'Built-in RC4 Ready'}`,
         `html2canvas: ${state.libs.html2canvas ? 'Loaded' : 'Unavailable'}`,
         `Tesseract OCR: ${state.libs.tesseract ? 'Loaded' : 'Unavailable'}`
       ];
@@ -2473,6 +2641,7 @@
   }
 
   async function buildPdfFromText({ filename, heading, body, pageSize, customW, customH, orientation, margin, fontSize }) {
+    await ensureLibraries(['pdflib']);
     if (!state.libs.pdflib) throw new Error('pdf-lib library failed to load. Check network connection.');
     const { PDFDocument, StandardFonts, rgb } = window.PDFLib;
     const pdfDoc = await PDFDocument.create();
@@ -2521,6 +2690,7 @@
   }
 
   async function buildPdfFromImages({ files, pageSize, customW, customH, orientation, margin, placement }) {
+    await ensureLibraries(['pdflib']);
     if (!state.libs.pdflib) throw new Error('pdf-lib library failed to load.');
     const { PDFDocument } = window.PDFLib;
     const pdfDoc = await PDFDocument.create();
@@ -2575,8 +2745,9 @@
   }
 
   async function buildPdfFromHtml({ htmlContent, pageSize, orientation, margin }) {
+    await ensureLibraries(['html2canvas', 'pdflib']);
     if (!state.libs.html2canvas || !state.libs.pdflib) {
-      throw new Error('html2canvas or pdf-lib is unavailable.');
+      throw new Error('html2canvas or pdf-lib is unavailable. Check your internet connection.');
     }
     const cleanHtml = sanitizeHtmlString(htmlContent);
     const [pw, ph] = getPageDimensions(pageSize, orientation);
@@ -2651,6 +2822,7 @@
   }
 
   async function mergePdfBuffers(bufferList) {
+    await ensureLibraries(['pdflib']);
     if (!state.libs.pdflib) throw new Error('pdf-lib unavailable.');
     const { PDFDocument } = window.PDFLib;
     const merged = await PDFDocument.create();
@@ -2664,6 +2836,7 @@
   }
 
   async function splitPdfBytes(bytes, pageNumbers1Based) {
+    await ensureLibraries(['pdflib']);
     if (!state.libs.pdflib) throw new Error('pdf-lib unavailable.');
     const { PDFDocument } = window.PDFLib;
     const src = await PDFDocument.load(bytes);
@@ -2676,6 +2849,7 @@
   }
 
   async function compressPdfBytes(bytes, preset) {
+    await ensureLibraries(['pdfjs', 'pdflib']);
     if (!state.libs.pdfjs || !state.libs.pdflib) throw new Error('PDF.js and pdf-lib required for compression.');
     const cfg = preset === 'max'
       ? { scale: 1.1, quality: 0.48 }
@@ -2711,6 +2885,7 @@
   }
 
   async function extractPdfText(bytes, password = null) {
+    await ensureLibraries(['pdfjs']);
     if (!state.libs.pdfjs) throw new Error('PDF.js unavailable.');
     const opts = { data: bytes.slice() };
     if (password) opts.password = password;
@@ -2727,15 +2902,200 @@
     return out.trim();
   }
 
+  // Self-contained RFC 1321 MD5 + RC4 + ISO 32000-1 PDF 1.4 Standard Encryption (V=2, R=3, 128-bit) fallback
+  const PDF_PW_PAD = new Uint8Array([
+    0x28, 0xBF, 0x4E, 0x5E, 0x4E, 0x75, 0x8A, 0x41,
+    0x64, 0x00, 0x4E, 0x56, 0xFF, 0xFA, 0x01, 0x08,
+    0x2E, 0x2E, 0x00, 0xB6, 0xD0, 0x68, 0x3E, 0x80,
+    0x2F, 0x0C, 0xA9, 0xFE, 0x64, 0x53, 0x69, 0x7A
+  ]);
+
+  function md5Bytes(input) {
+    const len = input.length;
+    const bitLen = len * 8;
+    const paddedLen = (((len + 8) >> 6) + 1) * 64;
+    const buf = new Uint8Array(paddedLen);
+    buf.set(input);
+    buf[len] = 0x80;
+    const dv = new DataView(buf.buffer);
+    dv.setUint32(paddedLen - 8, bitLen >>> 0, true);
+    dv.setUint32(paddedLen - 4, Math.floor(bitLen / 0x100000000), true);
+
+    const s = [
+      7,12,17,22,7,12,17,22,7,12,17,22,7,12,17,22,
+      5,9,14,20,5,9,14,20,5,9,14,20,5,9,14,20,
+      4,11,16,23,4,11,16,23,4,11,16,23,4,11,16,23,
+      6,10,15,21,6,10,15,21,6,10,15,21,6,10,15,21
+    ];
+    const K = new Uint32Array(64);
+    for (let i = 0; i < 64; i++) K[i] = Math.floor(Math.abs(Math.sin(i + 1)) * 0x100000000);
+
+    let a0 = 0x67452301, b0 = 0xefcdab89, c0 = 0x98badcfe, d0 = 0x10325476;
+    for (let off = 0; off < paddedLen; off += 64) {
+      let A = a0, B = b0, C = c0, D = d0;
+      for (let i = 0; i < 64; i++) {
+        let F, g;
+        if (i < 16) { F = (B & C) | ((~B) & D); g = i; }
+        else if (i < 32) { F = (D & B) | ((~D) & C); g = (5 * i + 1) % 16; }
+        else if (i < 48) { F = B ^ C ^ D; g = (3 * i + 5) % 16; }
+        else { F = C ^ (B | (~D)); g = (7 * i) % 16; }
+        const word = dv.getUint32(off + g * 4, true);
+        const sum = (F + A + K[i] + word) >>> 0;
+        const rot = ((sum << s[i]) | (sum >>> (32 - s[i]))) >>> 0;
+        A = D; D = C; C = B; B = (B + rot) >>> 0;
+      }
+      a0 = (a0 + A) >>> 0; b0 = (b0 + B) >>> 0; c0 = (c0 + C) >>> 0; d0 = (d0 + D) >>> 0;
+    }
+    const out = new Uint8Array(16);
+    const outDv = new DataView(out.buffer);
+    outDv.setUint32(0, a0, true); outDv.setUint32(4, b0, true);
+    outDv.setUint32(8, c0, true); outDv.setUint32(12, d0, true);
+    return out;
+  }
+
+  function rc4Bytes(key, data) {
+    const S = new Uint8Array(256);
+    for (let i = 0; i < 256; i++) S[i] = i;
+    let j = 0;
+    for (let i = 0; i < 256; i++) {
+      j = (j + S[i] + key[i % key.length]) & 0xff;
+      const tmp = S[i]; S[i] = S[j]; S[j] = tmp;
+    }
+    const out = new Uint8Array(data.length);
+    let i = 0; j = 0;
+    for (let k = 0; k < data.length; k++) {
+      i = (i + 1) & 0xff;
+      j = (j + S[i]) & 0xff;
+      const tmp = S[i]; S[i] = S[j]; S[j] = tmp;
+      out[k] = data[k] ^ S[(S[i] + S[j]) & 0xff];
+    }
+    return out;
+  }
+
+  function padPdfPasswordBytes(pw) {
+    const raw = [];
+    const str = String(pw || '');
+    for (let i = 0; i < str.length && raw.length < 32; i++) {
+      raw.push(str.charCodeAt(i) & 0xff);
+    }
+    const out = new Uint8Array(32);
+    for (let i = 0; i < 32; i++) {
+      out[i] = i < raw.length ? raw[i] : PDF_PW_PAD[i - raw.length];
+    }
+    return out;
+  }
+
+  function buildEncryptedPdfRc4Fallback(pages, userPassword, ownerPassword, permissions) {
+    const toHex = (arr) => Array.from(arr, (b) => b.toString(16).padStart(2, '0')).join('');
+    const concatBytes = (...parts) => {
+      const total = parts.reduce((acc, p) => acc + p.length, 0);
+      const res = new Uint8Array(total);
+      let off = 0;
+      for (const p of parts) { res.set(p, off); off += p.length; }
+      return res;
+    };
+
+    let pInt = -3904;
+    const perms = Array.isArray(permissions) ? permissions : ['print'];
+    if (perms.includes('print')) pInt |= 0x0804;
+    if (perms.includes('modify')) pInt |= 0x0008;
+    if (perms.includes('copy')) pInt |= 0x0210;
+    pInt = pInt | 0;
+
+    const uPad = padPdfPasswordBytes(userPassword);
+    const oPad = padPdfPasswordBytes(ownerPassword || `${userPassword}_owner`);
+    let oHash = md5Bytes(oPad);
+    for (let r = 0; r < 50; r++) oHash = md5Bytes(oHash);
+    let oVal = rc4Bytes(oHash, uPad);
+    for (let i = 1; i <= 19; i++) {
+      const k = new Uint8Array(16);
+      for (let b = 0; b < 16; b++) k[b] = oHash[b] ^ i;
+      oVal = rc4Bytes(k, oVal);
+    }
+
+    const seed = new TextEncoder().encode(`${Date.now()}_${Math.random()}_${pages.length}`);
+    const fileId = md5Bytes(seed);
+    const pLe = new Uint8Array([pInt & 0xff, (pInt >>> 8) & 0xff, (pInt >>> 16) & 0xff, (pInt >>> 24) & 0xff]);
+    let kHash = md5Bytes(concatBytes(uPad, oVal, pLe, fileId));
+    for (let r = 0; r < 50; r++) kHash = md5Bytes(kHash);
+    const fileKey = kHash;
+
+    const uHash = md5Bytes(concatBytes(PDF_PW_PAD, fileId));
+    let uPart = rc4Bytes(fileKey, uHash);
+    for (let i = 1; i <= 19; i++) {
+      const k = new Uint8Array(16);
+      for (let b = 0; b < 16; b++) k[b] = fileKey[b] ^ i;
+      uPart = rc4Bytes(k, uPart);
+    }
+    const uVal = concatBytes(uPart, new Uint8Array(16));
+
+    const objKey = (num) => md5Bytes(concatBytes(fileKey, new Uint8Array([num & 0xff, (num >>> 8) & 0xff, (num >>> 16) & 0xff, 0, 0])));
+
+    const enc = new TextEncoder();
+    const chunks = [];
+    const offsets = [0];
+    let byteOffset = 0;
+    const pushBytes = (u8) => { chunks.push(u8); byteOffset += u8.length; };
+    const pushStr = (s) => pushBytes(enc.encode(s));
+
+    pushBytes(new Uint8Array([0x25, 0x50, 0x44, 0x46, 0x2D, 0x31, 0x2E, 0x34, 0x0A, 0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));
+    const kids = pages.map((_, idx) => `${3 + idx * 3} 0 R`).join(' ');
+
+    offsets.push(byteOffset);
+    pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+    offsets.push(byteOffset);
+    pushStr(`2 0 obj\n<< /Type /Pages /Count ${pages.length} /Kids [ ${kids} ] >>\nendobj\n`);
+
+    pages.forEach((pg, idx) => {
+      const pageNum = 3 + idx * 3;
+      const contentNum = pageNum + 1;
+      const imgNum = pageNum + 2;
+      const wStr = pg.widthPt.toFixed(2);
+      const hStr = pg.heightPt.toFixed(2);
+
+      offsets.push(byteOffset);
+      pushStr(`${pageNum} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [ 0 0 ${wStr} ${hStr} ] /Resources << /XObject << /Im0 ${imgNum} 0 R >> >> /Contents ${contentNum} 0 R >>\nendobj\n`);
+
+      const contentPlain = enc.encode(`q\n${wStr} 0 0 ${hStr} 0 0 cm\n/Im0 Do\nQ\n`);
+      const contentEnc = rc4Bytes(objKey(contentNum), contentPlain);
+      offsets.push(byteOffset);
+      pushStr(`${contentNum} 0 obj\n<< /Length ${contentEnc.length} >>\nstream\n`);
+      pushBytes(contentEnc);
+      pushStr('\nendstream\nendobj\n');
+
+      const imgEnc = rc4Bytes(objKey(imgNum), pg.jpegBytes);
+      offsets.push(byteOffset);
+      pushStr(`${imgNum} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${pg.pixelW} /Height ${pg.pixelH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${imgEnc.length} >>\nstream\n`);
+      pushBytes(imgEnc);
+      pushStr('\nendstream\nendobj\n');
+    });
+
+    const encObjNum = 3 + pages.length * 3;
+    offsets.push(byteOffset);
+    pushStr(`${encObjNum} 0 obj\n<< /Filter /Standard /V 2 /R 3 /Length 128 /P ${pInt} /O <${toHex(oVal)}> /U <${toHex(uVal)}> >>\nendobj\n`);
+
+    const xrefOffset = byteOffset;
+    pushStr(`xref\n0 ${encObjNum + 1}\n0000000000 65535 f \n`);
+    for (let i = 1; i <= encObjNum; i++) {
+      pushStr(`${String(offsets[i]).padStart(10, '0')} 00000 n \n`);
+    }
+    const idHex = toHex(fileId);
+    pushStr(`trailer\n<< /Size ${encObjNum + 1} /Root 1 0 R /Encrypt ${encObjNum} 0 R /ID [ <${idHex}> <${idHex}> ] >>\nstartxref\n${xrefOffset}\n%%EOF`);
+
+    return concatBytes(...chunks);
+  }
+
   async function protectPdfWithEncryption(bytes, userPassword, ownerPassword, permissions, sourcePassword = null) {
-    if (!state.libs.pdfjs || !state.libs.jspdf) {
-      throw new Error('PDF.js and jsPDF are required for password encryption. Check your internet connection.');
+    await ensureLibraries(['pdfjs', 'jspdf']);
+    if (!state.libs.pdfjs) {
+      throw new Error('PDF.js failed to load. Check your internet connection and try again.');
     }
     const opts = { data: bytes.slice() };
     if (sourcePassword) opts.password = sourcePassword;
     const srcDoc = await window.pdfjsLib.getDocument(opts).promise;
-    const { jsPDF } = window.jspdf;
+    const JsPDFCtor = getJsPDFCtor();
     let jspdfDoc = null;
+    const fallbackPages = [];
     let firstThumb = null;
 
     for (let i = 1; i <= srcDoc.numPages; i++) {
@@ -2753,28 +3113,37 @@
       const imgData = c.toDataURL('image/jpeg', 0.92);
       if (i === 1) firstThumb = c.toDataURL('image/jpeg', 0.55);
 
-      const orient = origVp.width > origVp.height ? 'l' : 'p';
-      const fmt = [Math.min(origVp.width, origVp.height), Math.max(origVp.width, origVp.height)];
-      if (!jspdfDoc) {
-        jspdfDoc = new jsPDF({
-          orientation: orient,
-          unit: 'pt',
-          format: fmt,
-          encryption: {
-            userPassword: String(userPassword),
-            ownerPassword: String(ownerPassword || `${userPassword}_owner`),
-            userPermissions: Array.isArray(permissions) ? permissions : ['print']
-          }
-        });
+      if (JsPDFCtor) {
+        const orient = origVp.width > origVp.height ? 'l' : 'p';
+        const fmt = [Math.min(origVp.width, origVp.height), Math.max(origVp.width, origVp.height)];
+        if (!jspdfDoc) {
+          jspdfDoc = new JsPDFCtor({
+            orientation: orient,
+            unit: 'pt',
+            format: fmt,
+            encryption: {
+              userPassword: String(userPassword),
+              ownerPassword: String(ownerPassword || `${userPassword}_owner`),
+              userPermissions: Array.isArray(permissions) ? permissions : ['print']
+            }
+          });
+        } else {
+          jspdfDoc.addPage(fmt, orient);
+        }
+        jspdfDoc.addImage(imgData, 'JPEG', 0, 0, origVp.width, origVp.height);
       } else {
-        jspdfDoc.addPage(fmt, orient);
+        const b64 = imgData.split(',')[1];
+        const jpegBytes = Uint8Array.from(atob(b64), (ch) => ch.charCodeAt(0));
+        fallbackPages.push({ widthPt: origVp.width, heightPt: origVp.height, pixelW: c.width, pixelH: c.height, jpegBytes });
       }
-      jspdfDoc.addImage(imgData, 'JPEG', 0, 0, origVp.width, origVp.height);
     }
     const pageCount = srcDoc.numPages;
     srcDoc.destroy();
 
-    const outBytes = new Uint8Array(jspdfDoc.output('arraybuffer'));
+    const outBytes = jspdfDoc
+      ? new Uint8Array(jspdfDoc.output('arraybuffer'))
+      : buildEncryptedPdfRc4Fallback(fallbackPages, userPassword, ownerPassword, permissions);
+
     // Self-verify encryption with PDF.js
     updateProgress('Verifying password lock...', 92);
     let lockedVerified = false;
@@ -2794,6 +3163,7 @@
   }
 
   async function unlockPdfWithPassword(bytes, password) {
+    await ensureLibraries(['pdfjs', 'pdflib']);
     if (!state.libs.pdfjs || !state.libs.pdflib) throw new Error('PDF.js and pdf-lib required.');
     const srcDoc = await window.pdfjsLib.getDocument({ data: bytes.slice(), password }).promise;
     const { PDFDocument } = window.PDFLib;
@@ -2833,6 +3203,7 @@
   async function applyWorkspaceMutation(mutatorFn, actionLabel = 'Edit') {
     const ws = state.workspace;
     if (!ws.bytes) return;
+    await ensureLibraries(['pdflib']);
     if (!state.libs.pdflib) {
       toast('pdf-lib is required to modify PDFs.', 'error');
       return;
@@ -2947,6 +3318,7 @@
   }
 
   async function openWorkspaceWithBytes(bytes, name, docId = null, password = null) {
+    await ensureLibraries(['pdfjs']);
     if (!state.libs.pdfjs) {
       toast('PDF.js failed to load. Check internet connection and reload.', 'error');
       return;
@@ -3053,6 +3425,10 @@
     document.getElementById('wsDocMeta').textContent = `Page ${ws.currentPage} of ${ws.pageCount} \u2022 ${formatBytes(ws.bytes.byteLength)}`;
     document.getElementById('wsPageIndicator').textContent = `${ws.currentPage} / ${ws.pageCount}`;
     document.getElementById('wsZoomLabel').textContent = `${Math.round(ws.zoom * 100)}%`;
+
+    frame.classList.remove('page-turn');
+    void frame.offsetWidth;
+    frame.classList.add('page-turn');
 
     document.querySelectorAll('.thumb-item').forEach((el) => {
       el.classList.toggle('active', Number(el.dataset.page) === ws.currentPage);
@@ -4658,6 +5034,8 @@
               closeModal();
               try {
                 showProgress('Exporting Images', 'Rendering PDF pages...', 15);
+                await ensureLibraries(['pdfjs']);
+                if (!state.libs.pdfjs) throw new Error('PDF.js unavailable.');
                 const pdfDoc = await window.pdfjsLib.getDocument({ data: new Uint8Array(doc.bytes).slice() }).promise;
                 const base = doc.name.replace(/\.pdf$/i, '');
                 for (let idx = 0; idx < pages.length; idx++) {
@@ -4731,7 +5109,8 @@
     });
   }
 
-  function openOcrModal() {
+  async function openOcrModal() {
+    await ensureLibraries(['tesseract', 'pdfjs']);
     if (!state.libs.tesseract) {
       toast('Tesseract.js OCR library is not loaded. Check internet connection.', 'error');
       return;
@@ -4839,9 +5218,10 @@
     const quickGrid = document.getElementById('homeQuickGrid');
     const toolsGrid = document.getElementById('toolsCatalogGrid');
 
-    const makeCard = (tool) => {
+    const makeCard = (tool, idx) => {
       const btn = document.createElement('button');
       btn.className = 'action-card glass-panel';
+      btn.style.setProperty('--stagger-i', String(Math.min(idx, 10)));
       btn.innerHTML = `
         <div class="action-icon tone-${tool.tone}">${ICONS[tool.icon] || ICONS.edit}</div>
         <div>
@@ -4855,13 +5235,13 @@
 
     if (quickGrid) {
       quickGrid.innerHTML = '';
-      TOOLS_CATALOG.filter((t) => t.quick).forEach((t) => quickGrid.appendChild(makeCard(t)));
+      TOOLS_CATALOG.filter((t) => t.quick).forEach((t, idx) => quickGrid.appendChild(makeCard(t, idx)));
     }
     if (toolsGrid) {
       toolsGrid.innerHTML = '';
       TOOLS_CATALOG
         .filter((t) => state.toolFilter === 'all' || t.cat === state.toolFilter)
-        .forEach((t) => toolsGrid.appendChild(makeCard(t)));
+        .forEach((t, idx) => toolsGrid.appendChild(makeCard(t, idx)));
     }
   }
 
@@ -4884,9 +5264,10 @@
     document.getElementById('filesVaultStats').textContent = countLabel;
     document.getElementById('settingsStorageDetail').textContent = `Stored locally: ${countLabel}`;
 
-    const buildFileCard = (doc) => {
+    const buildFileCard = (doc, idx = 0) => {
       const card = document.createElement('div');
       card.className = 'file-card glass-panel';
+      card.style.setProperty('--stagger-i', String(Math.min(idx, 10)));
       card.innerHTML = `
         <div class="file-main">
           <div class="file-thumb">
@@ -4971,7 +5352,7 @@
       if (!recent.length) {
         recentEl.innerHTML = '<div class="glass-panel empty-state"><div style="font-size:14px;font-weight:650;">No recent documents</div><div style="font-size:12px;">Create a PDF or import files to begin working.</div></div>';
       } else {
-        recent.forEach((d) => recentEl.appendChild(buildFileCard(d)));
+        recent.forEach((d, idx) => recentEl.appendChild(buildFileCard(d, idx)));
       }
     }
 
@@ -4980,7 +5361,7 @@
       if (!list.length) {
         fullEl.innerHTML = '<div class="glass-panel empty-state"><div style="font-size:14px;font-weight:650;">No documents found</div><div style="font-size:12px;">Import PDFs or clear your search filter.</div></div>';
       } else {
-        list.forEach((d) => fullEl.appendChild(buildFileCard(d)));
+        list.forEach((d, idx) => fullEl.appendChild(buildFileCard(d, idx)));
       }
     }
   }
@@ -4998,6 +5379,8 @@
       : mode;
     document.documentElement.setAttribute('data-theme', mode);
     document.documentElement.setAttribute('data-resolved-theme', resolved);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute('content', resolved === 'dark' ? '#070b14' : '#eef1f7');
     if (window.AndroidBridge && typeof window.AndroidBridge.onThemeChanged === 'function') {
       try { window.AndroidBridge.onThemeChanged(resolved); } catch { /* ignore */ }
     }
@@ -5108,7 +5491,8 @@
               await vaultClearAll();
               localStorage.removeItem('vayu_pdf_settings_v1');
               state.settings = { ...DEFAULT_SETTINGS };
-              applyTheme('auto');
+              document.getElementById('settingTheme').value = DEFAULT_SETTINGS.theme;
+              applyTheme(DEFAULT_SETTINGS.theme);
               applyI18n('en');
               toast('All local data cleared', 'info');
             }
